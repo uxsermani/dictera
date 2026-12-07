@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metryk Demo and Pilot Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: working GTM document for the Metryk team: findings first, plain, exact, every number traced to the tracker.
+   IDEA: a service blueprint pinned to the sales-room wall: the demo route drawn as a wiring diagram with choke points circled in red.
+   PICTURE: two flow diagrams (today vs proposed) with yes/no branches, then three swimlane pilot journeys.
+   COLOUR and TYPE: Metryk deck tokens: violet #6c2bf2 on lavender paper, ink #15103a, coral for choke points, teal for design partners; Archivo + Hanken Grotesk.
+   LAYOUT: sticky section links, full-width bands, diagrams in horizontal scrollers on phones, filterable 52-account table. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f6fe,#100c24);--card:light-dark(#ffffff,#1a1537);--ink:light-dark(#15103a,#eeebff);--soft:light-dark(#4a4662,#bdb8da);
+--rule:light-dark(#d9d0f7,#3a3266);--violet:light-dark(#6c2bf2,#a98bff);--vwash:light-dark(#efe9ff,#2a2056);
+--teal:light-dark(#0a7f75,#4fd1c2);--twash:light-dark(#e1f4f1,#123a37);--coral:light-dark(#cf3439,#ff8085);--cwash:light-dark(#fdeaea,#3d1a22);
+--grey:light-dark(#6b6784,#9a95b8);--gwash:light-dark(#efedf5,#24203d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,50px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin-bottom:10px}
+h3{font-size:20px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:72ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--soft);max-width:70ch}
+.src{font-size:13px;color:var(--soft);margin-top:14px}
+nav.scroll{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:9px 12px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--vwash);outline:none}
+nav a.active{background:var(--violet);color:#fff}
+@media(max-width:900px){nav.scroll{position:static}}
+.hero{background:var(--violet);color:#fff}
+.hero .lede{color:#ebe4ff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:26px}
+.kpi{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font:800 clamp(30px,3.4vw,42px)/1 Archivo,sans-serif}
+.kpi span{font-size:14px;color:#ebe4ff}
+.alt{background:var(--card);border-block:1px solid var(--rule)}
+.scroll{overflow-x:auto}
+figure{margin:18px 0 0}
+.diag{min-width:980px;width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+svg .n{fill:var(--card);stroke:var(--rule);stroke-width:1.5}
+svg .n.v{stroke:var(--violet);stroke-width:2;fill:var(--vwash)}
+svg .n.t{stroke:var(--teal);stroke-width:2;fill:var(--twash)}
+svg .n.c{stroke:var(--coral);stroke-width:1.5;fill:var(--cwash)}
+svg .n.g{fill:var(--gwash);stroke:var(--rule)}
+svg .dm{fill:var(--bg);stroke:var(--violet);stroke-width:1.8}
+svg .tt{font:700 14px "Hanken Grotesk",sans-serif;fill:var(--ink)}
+svg .ts{font:500 12px "Hanken Grotesk",sans-serif;fill:var(--soft)}
+svg .lb{font:700 12px "Hanken Grotesk",sans-serif;fill:var(--violet)}
+svg .lbn{font:700 12px "Hanken Grotesk",sans-serif;fill:var(--coral)}
+svg .ln{fill:none;stroke:var(--grey);stroke-width:1.6}
+svg .ln.d{stroke-dasharray:5 5}
+svg .ah{fill:var(--grey)}
+svg .ck{fill:var(--coral)}
+svg .ckt{font:800 12px Archivo,sans-serif;fill:#fff}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:20px}
+.steps div{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 12px}
+.steps b{display:block;font:800 clamp(28px,3.2vw,40px)/1 Archivo,sans-serif;color:var(--violet)}
+.steps span{font-size:14.5px}
+.steps .zero{background:var(--cwash);border-color:var(--coral)}.steps .zero b{color:var(--coral)}
+@media(max-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+.gloss div{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;font-size:15px}
+.gloss b{display:block;font:700 17px Archivo,sans-serif;color:var(--violet);margin-bottom:4px}
+.upd{background:var(--twash)}
+.updl{margin:8px 0 0;padding-left:20px;max-width:900px}.updl li{margin-bottom:8px}
+.real{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--twash);color:var(--teal);vertical-align:2px}
+.acc small{display:block}
+td.nk{color:var(--soft);font-style:italic}
+.bp tr.sc td{background:color-mix(in srgb,var(--twash) 60%,transparent)}
+.bp tr.sc td:first-child{color:var(--teal)}
+.st.new{background:var(--twash);color:var(--teal)}
+.kp2 .kpi{background:var(--vwash);border-color:var(--rule)}.kp2 .kpi b{color:var(--violet)}.kp2 .kpi span{color:var(--ink)}
+section a{color:var(--violet)}
+.ask{border-top:1px solid var(--rule)}
+.w5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:20px}
+.w5 h3{font:800 clamp(26px,2.6vw,34px)/1 Archivo,sans-serif;color:var(--violet);margin-bottom:10px}
+.w5 h3 small{display:block;font:700 12.5px "Hanken Grotesk",sans-serif;color:var(--soft);margin-top:6px}
+.w5 ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.w5 li{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:14.5px;font-weight:600}
+@media(max-width:980px){.w5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.w5{grid-template-columns:1fr}}
+.cq{margin-top:22px;background:#15103a;color:#f1eeff;border-radius:14px;padding:18px}
+.cqh{margin:0 0 12px;font-size:14px;max-width:none}.cqh span{display:inline-block;background:#6c2bf2;color:#fff;font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:999px;margin-right:8px}
+.cq ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.cq li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px;font-weight:600;font-size:14.5px}
+.cq li b{display:block;color:#b49cff;font-size:12.5px;margin-bottom:4px}
+@media(max-width:900px){.cq ol{grid-template-columns:1fr 1fr}}@media(max-width:480px){.cq ol{grid-template-columns:1fr}}
+.pid{display:inline-block;background:var(--card);color:var(--violet);border:1px solid var(--rule);font:700 12px "Hanken Grotesk",sans-serif;padding:0 6px;border-radius:5px;margin:1px 2px 1px 0;white-space:nowrap}
+.dec{display:inline-block;background:var(--cwash);color:var(--coral);font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:2px}
+:root{--green:light-dark(#1b7f4b,#5fd39a);--gw:light-dark(#e3f4ea,#143826);--amber:light-dark(#8a5200,#f2b866);--aw:light-dark(#fdf1dc,#3b2a10)}
+.s{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;line-height:1.45}
+.s-ok{background:var(--gw);color:var(--green)}.s-pend{background:var(--aw);color:var(--amber)}.s-risk{background:var(--cwash);color:var(--coral)}
+.s-info{background:var(--gwash);color:var(--soft)}.s-dec{background:var(--vwash);color:var(--violet)}.s-prop{border:1px dashed var(--soft);color:var(--soft);background:transparent}
+.s.p-h{background:var(--violet);color:#fff}.s.p-m{background:var(--vwash);color:var(--violet)}.s.p-l{background:var(--gwash);color:var(--soft)}.s.p-x{color:var(--soft);border:1px solid var(--rule)}
+.legend-s{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;background:var(--card);border-radius:12px;padding:10px 12px;max-width:none}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+@media(max-width:900px){.sum{grid-template-columns:1fr}}
+.sumc{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.sumc ul{margin:0 0 10px;padding-left:18px;font-size:15px}.sumc li{margin-bottom:6px}
+.fact{font-size:13px;color:var(--soft);margin:0 0 6px}
+.sg{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:6px;font:800 12px Archivo,sans-serif;background:var(--vwash);color:var(--violet);border:1px solid var(--rule);vertical-align:1px}
+.segmini{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;font-size:15px}.segmini .sg{min-width:28px;height:28px;font-size:14px}
+.segmini small{color:var(--soft)}
+.ovl{font-size:14.5px;border-top:1px dashed var(--rule);padding-top:10px;margin:6px 0 0}
+table.mini td{padding:7px 6px;font-size:14.5px}
+.nw{white-space:nowrap}.r{text-align:right}
+.dl{margin:0;padding-left:20px;font-size:15px}.dl li{margin-bottom:6px}
+.pr3{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px}
+.phase{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:36px 0 10px;padding-top:18px;border-top:2px solid var(--violet)}
+.ph{background:var(--violet);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+.phase h3{margin:0}
+.tl{min-width:1000px;font-size:14px;background:var(--card);border:1px solid var(--rule)}
+.tl th{background:var(--vwash);font-size:13.5px;color:var(--ink)}.tl td:first-child{font-weight:700;width:120px}
+.tl tr.t2 td{background:var(--bg)}.tl tr.t3 td{background:var(--cwash)}
+.kf{background:var(--aw);border-radius:10px;padding:10px 14px;font-size:15px;max-width:none}
+.rule{background:var(--vwash);border-left:4px solid var(--violet);padding:12px 16px;border-radius:8px;margin:14px 0;font-size:16px}
+.c7{margin:0;padding-left:20px;columns:2 300px;column-gap:28px;font-size:15px}.c7 li{margin-bottom:6px;break-inside:avoid}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.seg td:first-child{font-weight:700;width:130px}
+.acc td{font-size:14px}.sct td{font-size:14px}.sct td:first-child{min-width:150px}
+svg .n.dsh{stroke-dasharray:5 4}
+nav.scroll a{flex:none;white-space:nowrap}
+.acc{min-width:1320px}.acc td:nth-child(8),.acc td:nth-child(9){min-width:210px}.acc td:first-child{min-width:170px}
+@media(max-width:600px){.acc{min-width:0}}
+.top{background:var(--violet);color:#fff;padding:22px max(5vw,16px) 26px}
+.top .tt1{font-size:14px;color:#e6dcff}.top .tt1 b{color:#fff}.top .tt1 span{opacity:.9}
+.top h1{font-size:clamp(26px,3.4vw,40px);margin-top:8px}
+.tabbar{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.tabsx{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.tabsx::-webkit-scrollbar{display:none}
+.tabbar{padding-inline:max(5vw,16px)}.tabbar .wrap{max-width:1240px;margin:0 auto}
+.tabsx a{flex:none;white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:10px 16px;border-radius:12px;border:1px solid var(--rule);background:var(--card);min-height:44px;display:flex;align-items:center;gap:8px}
+.tabsx a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--vwash);color:var(--violet);font-size:12px}
+.tabsx a.active{background:var(--violet);border-color:var(--violet);color:#fff}.tabsx a.active b{background:#fff;color:var(--violet)}
+.tabsx a:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.tab[hidden]{display:none}
+.big4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 10px}
+.big4 div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:center}
+.big4 b{font:800 clamp(34px,4vw,48px)/1 Archivo,sans-serif;color:var(--violet)}
+.big4 span{font-size:15px;font-weight:600;line-height:1.3}.big4 small{font-weight:500;color:var(--soft)}
+.big4 .warn b{color:var(--amber)}.big4 .bad{background:var(--cwash);border-color:var(--coral)}.big4 .bad b{color:var(--coral)}
+@media(max-width:760px){.big4{grid-template-columns:1fr 1fr}}
+.cock{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:1000px){.cock{grid-template-columns:1fr}}
+.ccol{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.ccol h3{font-size:18px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.more{font:600 13.5px "Hanken Grotesk",sans-serif;color:var(--violet)}
+.blk,.actw{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.blk li{display:flex;gap:10px;align-items:flex-start}.blk b,.actw b{display:block;font-size:15px}.blk small,.actw small{color:var(--soft);font-size:13.5px}
+.actw li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.actw .dt{font-weight:700;font-size:13px;white-space:nowrap;color:var(--violet)}
+.dc{display:flex;gap:12px;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:12px;margin-bottom:10px}
+.dn{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--violet);color:#fff;font:800 13px Archivo,sans-serif}
+.dc b{display:block;font-size:15px}.dc small{display:block;color:var(--soft);font-size:13.5px;margin:2px 0 6px}
+.bl{font-size:12.5px;color:var(--soft)}.bl i{font-style:normal;display:inline-block;background:var(--vwash);color:var(--violet);font-weight:700;border-radius:6px;padding:1px 6px;margin:2px 3px 0 0}
+.dec11{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:4px 14px;margin-top:14px}
+.dec11 .dc{background:var(--card)}
+details.more-d{margin-top:18px;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+details.more-d>summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;display:flex;align-items:center;gap:10px;min-height:44px}
+details.more-d>summary::-webkit-details-marker{display:none}
+details.more-d>summary::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(var(--violet),var(--violet)) center/10px 2px no-repeat,linear-gradient(var(--violet),var(--violet)) center/2px 10px no-repeat,var(--vwash)}
+details.more-d[open]>summary::before{background:linear-gradient(var(--violet),var(--violet)) center/10px 2px no-repeat,var(--vwash)}
+details.more-d>summary:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:12px}
+details.more-d>*:not(summary){margin-inline:16px}details.more-d>*:last-child{margin-bottom:16px}
+.h3s{margin-top:28px;font-size:21px}
+.bda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:860px){.bda{grid-template-columns:1fr}}
+.bda>div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.bda ul{margin:10px 0 0;padding-left:18px;font-size:15px}.bda li{margin-bottom:6px}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:900px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.strip>div{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--violet);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:5px}
+.strip>div.key{border-top-color:var(--amber);box-shadow:0 0 0 2px var(--aw)}
+.strip b{font:800 17px Archivo,sans-serif;color:var(--violet)}
+.strip span{font-size:13px;line-height:1.35;padding:3px 6px;border-radius:6px}
+.c{background:var(--vwash)}.i{background:var(--gwash);color:var(--soft)}.e{background:var(--cwash);color:var(--coral)}
+.keyl{font-size:13px;margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:none}.keyl span{padding:2px 6px;border-radius:6px}
+.quad{display:grid;grid-template-columns:26px 1fr 1fr;grid-template-rows:auto auto auto;gap:10px;margin-top:14px}
+.qy{grid-row:1/3;grid-column:1;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12.5px;font-weight:700;color:var(--soft)}
+.qx{grid-column:2/4;text-align:right;font-size:12.5px;font-weight:700;color:var(--soft)}
+.qc{border-radius:14px;padding:14px;border:1px solid var(--rule);background:var(--card);min-height:120px}
+.q-unblock{grid-column:2;grid-row:1;background:var(--aw)}.q-push{grid-column:3;grid-row:1;background:var(--gw)}
+.q-later{grid-column:2;grid-row:2}.q-quick{grid-column:3;grid-row:2;background:var(--vwash)}
+.qh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}.qh b{font:800 18px Archivo,sans-serif}.qh span{font-size:13px;color:var(--soft)}.qh em{margin-left:auto;font:800 22px Archivo,sans-serif;font-style:normal;color:var(--violet)}
+.qn{display:flex;flex-wrap:wrap;gap:6px}
+.qa{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:4px 8px;font-size:13.5px;font-weight:700}
+.qa i{font-style:normal;min-width:18px;height:18px;font-size:11px}.qa small{font-weight:500;color:var(--amber);font-size:12px}
+@media(max-width:700px){.quad{grid-template-columns:1fr}.qy,.qx{display:none}.q-unblock,.q-push,.q-later,.q-quick{grid-column:1;grid-row:auto}}
+.pri small.sub{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.j3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:900px){.j3{grid-template-columns:1fr}}
+.j3>div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.jh{font:800 19px Archivo,sans-serif;display:flex;align-items:center;gap:8px;margin-bottom:10px}.jh .sg{min-width:28px;height:28px;font-size:14px}
+.j3 dl{display:grid;grid-template-columns:76px 1fr;gap:6px 10px;margin:0;font-size:14.5px}.j3 dt{color:var(--soft);font-weight:700;font-size:13px}.j3 dd{margin:0}
+.refb{margin-top:12px;border:2px dashed var(--violet);border-radius:14px;padding:14px 16px;font-size:15px;background:var(--card)}
+.tl8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:760px){.tl8{grid-template-columns:1fr 1fr}}
+.tile{font:inherit;color:var(--ink);text-align:left;cursor:pointer;border-radius:12px;padding:12px;border:1px solid var(--rule);border-left:6px solid;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;background:var(--card)}
+.tile.t-ok{border-left-color:var(--green)}.tile.t-pend{border-left-color:var(--amber)}.tile.t-gap{border-left-color:var(--coral)}
+.tile[aria-expanded=true]{box-shadow:0 0 0 2px var(--violet)}
+.tile:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.tn{font-weight:700;font-size:15px}.tc{display:flex;gap:4px;flex-wrap:wrap}.tc i{font-style:normal}
+.tl8d{margin-top:10px;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 16px}
+.tl8d h4{margin:0 0 8px;font-size:16px}.tl8d ul{margin:0;padding-left:0;list-style:none;display:grid;gap:8px;font-size:14.5px}.muted{color:var(--soft)}
+.sc6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+@media(max-width:1000px){.sc6{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.sc6{grid-template-columns:1fr 1fr}}
+.sc6 button{font:inherit;color:var(--ink);text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;min-height:44px}
+.sc6 button b{font-size:14px}.sc6 button span{font-size:13px;line-height:1.35}.sc6 button small{color:var(--soft);font-size:12px}
+.sc6 button[aria-selected=true]{border-color:var(--violet);background:var(--vwash);box-shadow:0 0 0 1px var(--violet)}
+.sc6 button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.bg .card{background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--soft);font-weight:700}
+.ck-dot{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--coral);color:#fff;font:800 12px Archivo,sans-serif;margin-right:6px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.t-paid{background:var(--vwash);color:var(--violet)}
+.t-dp{background:var(--twash);color:var(--teal)}
+.t-qualify{background:var(--card);color:var(--ink);border:1px solid var(--ink)}
+.t-partner{background:var(--gwash);color:var(--grey)}
+.t-nurture{background:var(--gwash);color:var(--soft)}
+.t-close{background:var(--cwash);color:var(--coral)}
+.cad{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;margin-top:18px;border-top:3px solid var(--violet)}
+.cad div{padding:12px 10px 4px;border-left:1px solid var(--rule)}
+.cad b{display:block;font:800 18px Archivo,sans-serif;color:var(--violet)}
+.cad span{font-size:14px}
+@media(max-width:760px){.cad{grid-template-columns:1fr 1fr}.cad div{border-left:0;border-bottom:1px solid var(--rule)}}
+.tree{list-style:none;margin:18px 0 0;padding:0;counter-reset:q}
+.tree>li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:start}
+.tree .q{font-weight:700}
+.tree .q::before{counter-increment:q;content:"Q" counter(q) "  ";color:var(--violet);font-family:Archivo}
+.tree .y,.tree .no{font-size:14.5px;padding:8px 10px;border-radius:10px}
+.tree .y{background:var(--vwash)}.tree .no{background:var(--cwash)}
+.tree .y b,.tree .no b{display:block;font-size:12.5px}
+@media(max-width:700px){.tree>li{grid-template-columns:1fr}}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:12px;border:1px solid var(--teal);border-radius:12px;overflow:hidden}
+.gg div{padding:12px 14px}.gg div:first-child{background:var(--twash)}
+.gg ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+@media(max-width:600px){.gg{grid-template-columns:1fr}}
+.bar{display:flex;height:40px;border-radius:10px;overflow:hidden;margin-top:18px}
+.bar span{display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px;align-items:center}
+.chips button{font:600 14px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+.chips button:focus-visible,input:focus-visible,.tabs button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+input[type=search]{font:16px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);flex:1 1 220px;max-width:340px}
+.acc td:first-child b{display:block}
+.acc small{color:var(--soft);font-size:13px}
+.count{font-size:14px;color:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tabs button{font:700 15px "Hanken Grotesk",sans-serif;min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.tabs button[aria-selected=true]{border-color:var(--violet);background:var(--vwash)}
+.tabs button[data-k=dp][aria-selected=true]{border-color:var(--teal);background:var(--twash)}
+.jhead{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.jhead div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.jhead b{display:block;font-size:12.5px;color:var(--soft);margin-bottom:2px}
+.bp{min-width:1080px;table-layout:fixed;font-size:14px;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+.bp th{background:var(--vwash);color:var(--ink);font-size:14px}
+.bp th small{display:block;font-weight:500;color:var(--soft)}
+.bp th:first-child,.bp td:first-child{width:130px;font-weight:700;background:var(--bg);font-size:13px}
+.bp tr.gate td{background:var(--cwash)}
+.bp tr.gate td:first-child{color:var(--coral)}
+.bp tr.msg td{background:color-mix(in srgb,var(--vwash) 45%,transparent)}
+.risk{margin-top:14px;font-size:15px}
+.acts li{margin-bottom:8px}
+.st{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;white-space:nowrap}
+.st.done{background:var(--vwash);color:var(--violet)}.st.open{background:var(--gwash);color:var(--soft)}
+footer{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:no-preference){.bp tbody tr{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:12px}.stack td:empty{display:none}}
+html{scroll-padding-top:72px}
+
+/* COLOUR ROLES: purple = clickable or action; green/amber/red = status; ink and grey = information */
+.top{background:#15103a}
+.tabsx a b{background:var(--gwash);color:var(--ink)}
+.big4 b{color:var(--ink)}
+.sg{background:var(--gwash);color:var(--ink);border-color:var(--rule)}
+.s-dec{background:var(--gwash);color:var(--ink)}
+.s.p-h{background:var(--ink);color:var(--bg)}.s.p-m{background:var(--gwash);color:var(--ink)}.s.p-l{background:transparent;color:var(--soft);border:1px solid var(--rule)}
+.dn{background:var(--ink);color:var(--bg)}
+.bl i{background:var(--gwash);color:var(--ink)}
+.ph{background:var(--ink);color:var(--bg)}
+.strip>div{border-top-color:var(--ink)}.strip b{color:var(--ink)}
+.c{background:var(--card);border:1px solid var(--rule)}
+.refb{border-color:var(--soft)}
+.q-quick{background:var(--card);border-left:6px solid var(--green)}.q-later{background:var(--gwash)}
+.q-push{border-left:6px solid var(--green)}.q-unblock{border-left:6px solid var(--amber)}
+.qh em{color:var(--ink)}
+.rule{background:var(--gwash);border-left-color:var(--ink)}
+.bp th,.tl th{background:var(--gwash)}
+.pid{color:var(--ink)}
+.real{background:transparent;color:var(--soft);border:1px solid var(--rule)}
+.w5 h3{color:var(--ink)}
+.cqh span{background:rgba(255,255,255,.16)}.cq li b{color:#cfc8ea}
+.gloss b{color:var(--ink)}
+.jh .sg{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+svg .n.v{fill:var(--gwash);stroke:var(--ink);stroke-width:1.6}
+svg .dm{stroke:var(--soft)}
+svg .lb{fill:var(--green)}
+.tabs button[aria-selected=true]{border-color:var(--violet);background:var(--vwash)}
+/* STATUS CHIPS IN TABLES */
+.s{padding:4px 10px;border-radius:10px;line-height:1.3}
+table .s{white-space:nowrap}
+.acc td:nth-child(3),.acc td:nth-child(4),.acc td:nth-child(5),.acc td:nth-child(6){min-width:168px}
+.acc td:nth-child(6) .s{white-space:normal;max-width:190px}
+/* TABLES SCROLL INSIDE THE VIEWPORT, HEADER STAYS VISIBLE */
+.vbox{max-height:calc(100vh - 150px);overflow:auto;border:1px solid var(--rule);border-radius:12px;background:var(--card);overscroll-behavior:contain}
+.vbox thead th{position:sticky;top:0;z-index:2;background:var(--card);box-shadow:0 1px 0 var(--rule)}
+.vbox table{margin:0}
+.jkey{max-width:none;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13.5px;color:var(--soft);margin:8px 0 0}
+.jkey span{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+@media(max-width:600px){table .s{white-space:normal}.acc td .s{max-width:none}}
+a{text-decoration:none}a:hover{text-decoration:none;opacity:.85}
+.bda.two{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:860px){.bda.two{grid-template-columns:1fr}}
+.dc.sm{padding:10px 12px;align-items:center}.dc.sm b{font-size:14.5px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+<div class="tt1"><b>Metryk</b> · Demo and pilot blueprint</div>
+<h1>Every Metryk demo should end in a priced pilot or an honest "not now"</h1>
+</div></header>
+
+<nav class="tabbar" aria-label="Sections"><div class="wrap tabsx" role="tablist">
+<a href="#stand" role="tab" data-t="stand"><b>1</b> Where we stand</a>
+<a href="#sell" role="tab" data-t="sell"><b>2</b> How we sell</a>
+<a href="#accounts" role="tab" data-t="accounts"><b>3</b> Accounts</a>
+<a href="#pilots" role="tab" data-t="pilots"><b>4</b> Pilots</a>
+<a href="#act" role="tab" data-t="act"><b>5</b> Decide and act</a>
+</div></nav>
+
+<!-- TAB 1 -->
+<main>
+<section class="tab band" id="stand" role="tabpanel">
+<div class="wrap">
+<h2>Buyers see Metryk, but almost none get a price, a date or proof</h2>
+<div class="big4">
+<div><b>24</b><span>real opportunities<br><small>of 52 in the tracker</small></span></div>
+<div><b>19</b><span>saw a demo<br><small>79% of them</small></span></div>
+<div class="warn"><b>7</b><span>got a price<br><small>only 37% of demos</small></span></div>
+<div class="bad"><b>0</b><span>paying<br><small>1 pilot being agreed</small></span></div>
+</div>
+
+<div class="cock">
+<div class="ccol"><h3>What's blocking us</h3>
+<ul class="blk">
+<li><span class="s s-risk">✕</span><div><b>No price after the demo</b><small>15 of 22 demos never got one</small></div></li>
+<li><span class="s s-risk">✕</span><div><b>We don't know who decides</b><small>49 of 52 have no confirmed decision-maker</small></div></li>
+<li><span class="s s-risk">✕</span><div><b>Deals go quiet</b><small>17 of 19 have no next date</small></div></li>
+<li><span class="s s-risk">✕</span><div><b>No proof yet</b><small>no pilot has finished</small></div></li>
+</ul></div>
+<div class="ccol"><h3>Decide this week <a href="#act" class="more">all 11 →</a></h3>
+<div id="topdec"></div></div>
+<div class="ccol"><h3>Act this week <a href="#accounts" class="more">all accounts →</a></h3>
+<ul class="actw" id="actw"></ul><p class="jkey">Journey letters: <span><i class="sg">A</i> Higher education</span><span><i class="sg">B</i> Certification and regulatory</span><span><i class="sg">C</i> Enterprise</span></p></div>
+</div>
+
+<details class="more-d"><summary>See where buyers leak, step by step</summary>
+<div class="scroll"><figure>
+<svg class="diag" id="asis" viewBox="0 0 1280 420" role="img" aria-label="Today: 52 found, 36 replied, 22 saw a demo, 7 got a price, 1 is agreeing a pilot, 0 paying. Every no ends with the deal going quiet."></svg>
+<figcaption>Red numbers match the table below.</figcaption>
+</figure></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Where</th><th>What the data shows</th><th>What changes</th></tr></thead>
+<tbody>
+<tr><td><span class="ck-dot">1</span>Before the demo</td><td>No confirmed decision-maker for 49 of 52</td><td>Five basics known before a demo</td></tr>
+<tr><td><span class="ck-dot">2</span>During the demo</td><td>5 of 22 buyers asked about another product</td><td>Metryk-only, 20-minute script</td></tr>
+<tr><td><span class="ck-dot">3</span>Right after</td><td>15 of 22 never got a price</td><td>Priced proposal within 7 days</td></tr>
+<tr><td><span class="ck-dot">4</span>Weeks after</td><td>17 of 19 quiet deals have no next date; 3 free logins, 0 sales</td><td>Dated next step in 2 days; Day 21 review</td></tr>
+<tr><td><span class="ck-dot">5</span>After the price</td><td>1 of 7 moved to a pilot</td><td>Clear pilot offer with a scorecard</td></tr>
+<tr><td><span class="ck-dot">6</span>When we lose</td><td>Alvernia lost, HBIE on hold; neither asked why</td><td>Debrief within 15 days</td></tr>
+</tbody></table></div>
+</details>
+</div></section>
+
+<!-- TAB 2 -->
+<section class="tab band" id="sell" role="tabpanel" hidden>
+<div class="wrap">
+<h2>Every qualified demo ends with a price and a date, or a clear no</h2>
+<div class="bda two">
+<div><span class="ph">Before</span><ul><li>Know the <b>5 basics</b>: problem, use, who decides, budget, when</li><li>Confirm Metryk is the right job</li><li>Prepare a demo on <b>their</b> example</li></ul></div>
+<div><span class="ph">During · 20 min</span><ul><li>Start with <b>their</b> problem</li><li>Show the learner's view and the scored result</li><li>Show that a person can change any score</li><li>Ask: <b>do you see value?</b></li></ul></div>
+</div>
+
+<h3 class="h3s">After the demo</h3>
+<div class="strip">
+<div><b>Booking</b><span class="c">3 questions to prepare</span><span class="i">Five basics recorded</span></div>
+<div><b>Day 1</b><span class="c">Summary and pilot outline</span><span class="i">Feedback logged</span></div>
+<div><b>Day 2</b><span class="c">Next step and date confirmed</span><span class="i">Decision-maker in the tracker</span><span class="e">No date → tell the sales lead</span></div>
+<div class="key"><b>Day 7</b><span class="c">Priced pilot proposal</span><span class="i">Check it was sent</span><span class="e">No approved price → leadership</span></div>
+<div><b>Day 15</b><span class="c">Decision follow-up</span><span class="e">Product question open → product owner</span></div>
+<div><b>Day 21</b><span class="i">Keep, nurture or close</span><span class="e">No reply → owner decides</span></div>
+<div><b>Day 30</b><span class="c">Last check-in, then every 3 months</span></div>
+</div>
+<p class="keyl"><span class="c">■ To the customer</span><span class="i">■ Team reminder</span><span class="e">■ Escalate</span></p>
+
+<details class="more-d" open><summary>The proposed process as a picture</summary>
+<div class="scroll"><figure>
+<svg class="diag" id="tobe" viewBox="0 0 1280 690" role="img" aria-label="Proposed process: five basics, short call, right fit, Metryk-only demo, next step in 2 days, priced proposal in 7 days, readiness check, journey pilot, results, buy or stop."></svg>
+<figcaption>Purple: paid pilots. Dashed: the reference price can apply to any journey. Red: where a deal stops.</figcaption>
+</figure></div>
+</details>
+
+<h3 class="h3s">Ask questions that uncover a real buying decision</h3>
+<div class="w5">
+<div><h3>Who?<small>People and authority</small></h3><ul><li>Who owns this problem?</li><li>Who will use the solution?</li><li>Who approves the purchase?</li><li>Who else needs to be part of the decision?</li></ul></div>
+<div><h3>What?<small>Problem and proof</small></h3><ul><li>What specific problem are you trying to solve?</li><li>What task should Metryk support?</li><li>What does your current process look like?</li><li>What would a successful pilot prove?</li></ul></div>
+<div><h3>Why?<small>Urgency and stakes</small></h3><ul><li>Why does this problem matter now?</li><li>What happens if nothing changes?</li><li>Why is the current approach not enough?</li></ul></div>
+<div><h3>Where?<small>Starting point and fit</small></h3><ul><li>Which team, programme, cohort or business unit will start?</li><li>Where will the solution fit into the existing workflow?</li><li>Is an LMS or IT integration in scope?</li></ul></div>
+<div><h3>When?<small>Timing and approval</small></h3><ul><li>When would you want to start?</li><li>When must a decision be made?</li><li>What is the procurement or approval timeline?</li></ul></div>
+</div>
+<div class="cq">
+<p class="cqh"><span>Commercial qualification</span> Ask before any pilot is proposed</p>
+<ol><li><b>01</b>What budget range is available?</li><li><b>02</b>Is there an existing vendor or internal alternative?</li><li><b>03</b>Is there a named executive sponsor?</li><li><b>04</b>Can two relevant stakeholders participate?</li><li><b>05</b>What is the agreed next meeting date?</li></ol>
+</div>
+
+<details class="more-d"><summary>Who decides: the four people to reach</summary>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Role</th><th>University</th><th>Certification body</th><th>Company</th><th>They need to see</th></tr></thead>
+<tbody>
+<tr><td><b>Champion</b></td><td>Head of assessment, programme director</td><td>Head of assessment or exam design <span class="s s-pend">! to confirm</span></td><td>Head of training or sales enablement</td><td>Saves time, fits their method, easy to start</td></tr>
+<tr><td><b>Decision-maker</b></td><td>Provost, Dean</td><td>Head of training, certification or skills</td><td>Head of sales, commercial director</td><td>Pilot results, cost, risk of doing nothing</td></tr>
+<tr><td><b>Gatekeeper</b></td><td>IT, buying office, accessibility</td><td>Compliance, audit, IT <span class="s s-pend">! to confirm</span></td><td>IT security, buying, legal</td><td>Security pack, data handling, privacy</td></tr>
+<tr><td><b>Influencer</b></td><td>Teachers, students</td><td>Examiners, subject experts</td><td>Managers, reps</td><td>Fair scores, a person stays in control</td></tr>
+</tbody></table></div>
+</details>
+<details class="more-d"><summary>The 20-minute demo script</summary>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Min</th><th>Step</th><th>Higher education</th><th>Certification</th><th>Enterprise</th></tr></thead>
+<tbody>
+<tr><td>0–3</td><td><b>Their problem</b></td><td>"How do you know a student has the skill?"</td><td>"How do you show every candidate was assessed the same way?"</td><td>"How do you know a rep is ready?"</td></tr>
+<tr><td>3–8</td><td><b>Learner's view</b></td><td>Spoken scenario from their course</td><td>Scenario built on their standard</td><td>A real objection from their market</td></tr>
+<tr><td>8–12</td><td><b>Scored result</b></td><td colspan="3">Score per skill, with the evidence behind it</td></tr>
+<tr><td>12–15</td><td><b>Why trust it</b></td><td colspan="3">A person can change any score; the score check; security. <span class="s s-pend">! Confirm sign-off and scoring layers are built</span></td></tr>
+<tr><td>15–18</td><td><b>The pilot</b></td><td>One group, one term, from the price list</td><td>Shape to decide <span class="s s-dec">◆</span></td><td>One team, 14–30 days</td></tr>
+<tr><td>18–20</td><td><b>Next step</b></td><td colspan="3">Ask if they see value. Agree a date and who decides.</td></tr>
+</tbody></table></div>
+</details>
+<details class="more-d"><summary>Answers to 7 common doubts</summary>
+<div class="scroll"><table class="stack">
+<thead><tr><th>They say</th><th>We answer</th></tr></thead>
+<tbody>
+<tr><td>"Canvas already has AI."</td><td>Canvas AI writes content; Metryk tests a skill through conversation and scores it with evidence. LTI 1.3 connection reported <span class="s s-pend">! confirm</span></td></tr>
+<tr><td>"We'll build it ourselves."</td><td>Scenarios, scoring, security and support take a team. A university pilot starts from $2,500 a term.</td></tr>
+<tr><td>"Can AI grade fairly?"</td><td>A person has the last word, and every pilot includes a score check.</td></tr>
+<tr><td>"IT must approve it."</td><td>We send the security pack early. <span class="s s-risk">✕ Not ready yet</span></td></tr>
+<tr><td>"We already use Yoodli."</td><td>Yoodli helps people practise; Metryk tests and scores. Try both with one team.</td></tr>
+<tr><td>"Too expensive."</td><td>Start with one group or team, with goals. No goals met, no commitment.</td></tr>
+<tr><td>"Other languages?"</td><td>English, Hindi, Spanish reported live. German, French, Italian, Dutch are not. Never promise them.</td></tr>
+</tbody></table></div>
+</details>
+</div></section>
+
+<!-- TAB 3 -->
+<section class="tab band" id="accounts" role="tabpanel" hidden>
+<div class="wrap">
+<h2>Most important accounts are not ready yet. Unblocking them is the job</h2>
+<p class="jkey">Journey letters: <span><i class="sg">A</i> Higher education</span><span><i class="sg">B</i> Certification and regulatory</span><span><i class="sg">C</i> Enterprise</span></p>
+<div class="quad" id="quad"></div>
+
+<h3 class="h3s">The 14 priority accounts: blocker and next step</h3>
+<div class="scroll vbox"><table class="stack pri">
+<thead><tr><th>Account</th><th>Main blocker</th><th>Next action</th><th>Decision needed</th></tr></thead>
+<tbody id="prows"></tbody></table></div>
+
+<details class="more-d"><summary>See all 53 accounts, with filters and search</summary>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<div class="legend" id="legend"></div>
+<div class="chips" id="chips" role="group" aria-label="Show only one view"></div>
+<div class="chips" style="margin-top:0"><input type="search" id="q" placeholder="Search a name, owner or next step" aria-label="Search accounts"><span class="count" id="count" aria-live="polite"></span></div>
+<div class="scroll vbox"><table class="stack acc">
+<thead><tr><th>Account</th><th>Journey</th><th>Priority</th><th>Qualification</th><th>Product fit</th><th>Pilot readiness</th><th>Who decides</th><th>Where it stands</th><th>Next step</th><th>By</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+</details>
+</div></section>
+
+<!-- TAB 4 -->
+<section class="tab band" id="pilots" role="tabpanel" hidden>
+<div class="wrap">
+<h2>Three journeys, one set of rules, and proof every buyer can trust</h2>
+<div class="j3">
+<div><div class="jh"><span class="sg sgA">A</span> Higher education</div><dl><dt>Accounts</dt><dd>Calbright, PVBI, Golden Gate, LUISS, ESMT, WGU</dd><dt>Pilot</dt><dd>One group, one term</dd><dt>Price</dt><dd><span class="s s-ok">✓ Price list</span> $10/student/term, min $2,500</dd><dt>Prove</dt><dd>Teacher time saved; score agreement</dd></dl></div>
+<div><div class="jh"><span class="sg sgB">B</span> Certification and regulatory</div><dl><dt>Accounts</dt><dd>IATA, Prometric, NN Group</dd><dt>Pilot</dt><dd><span class="s s-dec">◆ Length to decide</span></dd><dt>Price</dt><dd><span class="s s-dec">◆ No price yet</span></dd><dt>Prove</dt><dd>Same standard for every candidate; audit trail</dd></dl></div>
+<div><div class="jh"><span class="sg sgC">C</span> Enterprise</div><dl><dt>Accounts</dt><dd>Dr. Oetker, IQ-EQ, AMLI, Lindt, Asahi, Indorama, Colour Works, Control Risks</dd><dt>Pilot</dt><dd>One team, 14–30 days</dd><dt>Price</dt><dd><span class="s s-dec">◆ To approve</span> about $9,000 entry proposed</dd><dt>Prove</dt><dd>Practice done; scores up; managers agree</dd></dl></div>
+</div>
+<div class="refb"><b>+ Reference pilot</b>, on any journey: a lower price in return for written story rights, a quote, a webinar, a senior sponsor and expert time. <b>Never free.</b> Leadership approves each; at most 2 at a time <span class="s s-prop">proposed</span>. Candidates: IATA, and WGU after security fixes.</div>
+
+<h3 class="h3s">Can we promise it? Product readiness</h3>
+<p class="rule"><b>Rule:</b> no feature, integration, compliance status or date is promised without the product or technical owner's confirmation.</p>
+<div class="tl8" id="tl8"></div>
+<div id="tl8d" class="tl8d" aria-live="polite"></div>
+
+<h3 class="h3s">How we measure a pilot</h3>
+<div class="sc6" id="stabs" role="tablist"></div>
+<div class="scroll"><table class="stack sct">
+<thead><tr><th>Measure</th><th>Definition</th><th>Source</th><th>How often</th><th>Baseline</th><th>Target</th><th>Owner</th></tr></thead>
+<tbody id="srows"></tbody></table></div>
+
+<details class="more-d"><summary>Prices: what is documented and what is only history</summary>
+<div class="pr3">
+<div class="card"><h3><span class="s s-ok">✓</span> Universities (price sheet, 23 Sep)</h3>
+<table><tbody>
+<tr><td>Per active student</td><td class="r nw">$10/term or $19/year</td></tr>
+<tr><td>Above 1,000 / 5,000 students</td><td class="r">5% / 10% off</td></tr>
+<tr><td>Minimum</td><td class="r nw">$2,500/term or $5,000/year</td></tr>
+<tr><td>Pilot</td><td class="r">One group, one term, with a pilot discount <span class="s s-dec">◆ level to set</span></td></tr>
+</tbody></table></div>
+<div class="card"><h3><span class="s s-info">i</span> Past offers (not approved prices)</h3>
+<table><tbody>
+<tr><td>IQ-EQ budget</td><td class="r">about $9,000</td></tr>
+<tr><td>Alvernia (lost) / HBIE (on hold)</td><td class="r">$10,000 / $15,000</td></tr>
+<tr><td>Indorama proposal</td><td class="r">$15,500, open</td></tr>
+<tr><td>Dr. Oetker</td><td class="r">Chose Metryk Plus; no price; contents not documented</td></tr>
+<tr><td>Yoodli (rival)</td><td class="r">about $600/user/year <span class="s s-pend">! unconfirmed</span></td></tr>
+</tbody></table></div>
+</div>
+</details>
+<details class="more-d"><summary>Which pilot? The five questions</summary>
+<ol class="tree">
+<li><div class="q">Do we know the five basics?</div><div class="y"><b>Yes</b>Question 2</div><div class="no"><b>No</b>Discovery call, or keep in touch</div></li>
+<li><div class="q">Would they resell or embed Metryk?</div><div class="no"><b>Yes</b>Partner track; no pilot</div><div class="y"><b>No</b>Question 3</div></li>
+<li><div class="q">Is the job testing skills through conversation?</div><div class="y"><b>Yes</b>Question 4</div><div class="no"><b>No</b>Dictera or ADA, or stop</div></li>
+<li><div class="q">Will they pay our price, with a sponsor plus 2 people, and does the readiness check pass?</div><div class="y"><b>Yes</b>Paid pilot: journey A, B or C</div><div class="no"><b>No</b>Question 5</div></li>
+<li><div class="q">Very important, and will they sign every reference term?</div><div class="y"><b>Yes</b>Reference price, if leadership approves</div><div class="no"><b>No</b>Not ready; keep in touch</div></li>
+</ol>
+</details>
+<details class="more-d"><summary>Day-by-day pilot plans and the 7 checks before any pilot</summary>
+<ol class="c7">
+<li>Decision-maker named and attending the results meeting</li><li>Price agreed from the list or an approved price</li><li>2–3 goals written down</li><li>Score-check method agreed</li><li>Story rights signed (always for reference pilots)</li><li>Readiness check passed; IT has the security pack</li><li>Pilot manager named; start date set</li></ol>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="jpanel" role="tabpanel"></div>
+</details>
+<details class="more-d"><summary>How the score check works</summary>
+<table class="mini"><tbody>
+<tr><td><b>Who evaluates</b></td><td>The customer's teachers, examiners or managers, named at kick-off</td></tr>
+<tr><td><b>Sample</b></td><td>Random finished sessions; size agreed with the customer <span class="s s-pend">! not set</span></td></tr>
+<tr><td><b>Disagreements</b></td><td>A second reviewer decides; final score and reason recorded</td></tr>
+<tr><td><b>Metric</b></td><td>Chosen with the product team before day 1 <span class="s s-pend">! not chosen</span></td></tr>
+<tr><td><b>Threshold</b></td><td>Agreed in writing; 0.70 is a starting proposal, not a standard</td></tr>
+<tr><td><b>Three measures</b></td><td>Score agreement (AI vs human) · override rate (how often a reviewer changes a score) · human-to-human agreement (what "good" looks like)</td></tr>
+</tbody></table>
+</details>
+</div></section>
+
+<!-- TAB 5 -->
+<section class="tab band" id="act" role="tabpanel" hidden>
+<div class="wrap">
+<h2>Eleven decisions stand between us and paid pilots</h2>
+<div class="dec11" id="dec11"></div>
+
+<h3 class="h3s">30-day plan (4 Dec to 3 Jan)</h3>
+<div class="scroll vbox"><table class="stack">
+<thead><tr><th>Action</th><th>Owner</th><th>Output</th><th>Due</th><th>Status</th></tr></thead>
+<tbody id="plrows"></tbody></table></div>
+
+<details class="more-d"><summary>Who owns what, and can we run 5 pilots at once?</summary>
+<p class="kf"><b>Capacity:</b> "5 pilots at once" is an untested assumption. Each pilot needs a named pilot manager (a full term for universities), product time for the score check, and an engineer on call. <b>Pilot managers named today: 0.</b></p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Activity</th><th>Responsible</th><th>Supporting</th><th>Output</th><th>Named?</th></tr></thead>
+<tbody>
+<tr><td>Qualification, demo, follow-up</td><td>Account owner</td><td>Sales lead, product</td><td>Qualified deal, demo, proposal</td><td><span class="s s-ok">✓</span> in tracker (Prometric, Dr. Oetker: <span class="s s-pend">! to assign</span>)</td></tr>
+<tr><td>Pricing approval</td><td>Leadership</td><td>Sales</td><td>Approved proposal</td><td><span class="s s-pend">! to assign</span></td></tr>
+<tr><td>Product readiness</td><td>Product / technical owner</td><td>Sales</td><td>Readiness confirmation</td><td><span class="s s-pend">! to assign</span></td></tr>
+<tr><td>Security pack</td><td>CTO</td><td>Engineering</td><td>Pack plus security test</td><td><span class="s s-ok">✓</span> role named</td></tr>
+<tr><td>Europe and legal check</td><td>Leadership</td><td>Legal</td><td>Go or hold</td><td><span class="s s-pend">! to assign</span></td></tr>
+<tr><td>Pilot set-up and scorecard</td><td>Pilot manager</td><td>Product, customer</td><td>Pilot plan, scorecard</td><td><span class="s s-risk">✕ none named</span></td></tr>
+<tr><td>Results review, loss debrief</td><td>Account owner</td><td>Leadership</td><td>Buy / smaller / stop; reason logged</td><td><span class="s s-ok">✓</span></td></tr>
+<tr><td>Partners (D2L, Instructure, Elsevier)</td><td>Partner owner</td><td>Sales</td><td>Partner plan</td><td><span class="s s-pend">! to assign</span></td></tr>
+</tbody></table></div>
+<p class="src">Workload: two account owners hold 34 of 52; Snehnath alone has 18 (8 demos, 1 proposal).</p>
+</details>
+<details class="more-d"><summary>Also open</summary><ul class="acts" id="acts"></ul></details>
+<details class="more-d"><summary>Words used</summary>
+<div class="gloss">
+<div><b>Real opportunity</b>A lead that has talked with us about Metryk and could buy it (24 of 52, plus Dr. Oetker).</div>
+<div><b>Decision-maker</b>The person who can say yes and approve the budget.</div>
+<div><b>Pilot manager</b>One named person who looks after the customer during the pilot.</div>
+</div>
+</details>
+</div></section>
+</main>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function box(x,y,w,h,title,subs,cls){let o=`<rect class="n ${cls||''}" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>`;
+ const lines=[title,...(subs||[])];const lh=16;let ty=y+h/2-(lines.length-1)*lh/2+5;
+ lines.forEach((l,i)=>{o+=`<text class="${i?'ts':'tt'}" x="${x+w/2}" y="${ty+i*lh}" text-anchor="middle">${esc(l)}</text>`});return o}
+function dia(cx,cy,a,b){const hw=62,hh=44;return `<polygon class="dm" points="${cx},${cy-hh} ${cx+hw},${cy} ${cx},${cy+hh} ${cx-hw},${cy}"/><text class="tt" x="${cx}" y="${cy-3}" text-anchor="middle" style="font-size:13px">${esc(a)}</text><text class="tt" x="${cx}" y="${cy+14}" text-anchor="middle" style="font-size:13px">${esc(b)}</text>`}
+function arr(pts,dash){const p=pts.map(q=>q.join(',')).join(' ');const [x1,y1]=pts[pts.length-2],[x2,y2]=pts[pts.length-1];const a=Math.atan2(y2-y1,x2-x1),s=8;
+ const h1=[x2-s*Math.cos(a-0.45),y2-s*Math.sin(a-0.45)],h2=[x2-s*Math.cos(a+0.45),y2-s*Math.sin(a+0.45)];
+ return `<polyline class="ln ${dash?'d':''}" points="${p}"/><polygon class="ah" points="${x2},${y2} ${h1.join(',')} ${h2.join(',')}"/>`}
+function lab(x,y,t,cls,anchor){return `<text class="${cls||'lb'}" x="${x}" y="${y}" text-anchor="${anchor||'middle'}">${esc(t)}</text>`}
+function ck(x,y,n){return `<circle class="ck" cx="${x}" cy="${y}" r="12"/><text class="ckt" x="${x}" y="${y+4}" text-anchor="middle">${n}</text>`}
+
+
+/* TODAY */
+let a='';
+a+=box(20,72,150,56,'We find a lead',['52 organisations']);
+a+=arr([[170,100],[193,100]]);
+a+=dia(255,100,'Do they','reply?');
+a+=arr([[317,100],[345,100]])+lab(331,90,'Yes');
+a+=box(345,72,150,56,'We show a demo',['22 saw one']);
+a+=arr([[495,100],[518,100]]);
+a+=dia(580,100,'Do we give','a price?');
+a+=arr([[642,100],[670,100]])+lab(656,90,'Yes');
+a+=box(670,72,150,56,'They get a price',['7 got one']);
+a+=arr([[820,100],[843,100]]);
+a+=dia(905,100,'Do they','start a pilot?');
+a+=arr([[967,100],[995,100]])+lab(981,90,'Yes');
+a+=box(995,72,150,56,'Pilot being agreed',['1: Calbright'],'v');
+a+=arr([[1145,100],[1179,100]]);
+a+=`<circle class="n c" cx="1215" cy="100" r="34"/>`+lab(1215,96,'Paying','tt')+lab(1215,114,'0','lbn');
+a+=arr([[255,144],[255,210]])+lab(262,182,'No','lbn','start');
+a+=box(175,210,160,64,'They never reply',['16 of 52'],'c');
+a+=arr([[580,144],[580,210]])+lab(587,182,'No','lbn','start');
+a+=box(500,210,160,64,'"We’ll get back"',['15 of 22 got no price'],'c');
+a+=arr([[905,144],[905,210]])+lab(912,182,'No','lbn','start');
+a+=box(825,210,160,64,'No answer on price',['6 of 7 have not moved'],'c');
+a+=arr([[255,274],[255,330]])+arr([[580,274],[580,330]])+arr([[905,274],[905,330]]);
+a+=box(175,330,810,56,'The deal goes quiet',['Nobody books the next meeting, so nothing moves']);
+a+=arr([[985,358],[1015,358]]);
+a+=box(1015,330,175,56,'Lead goes cold',['we never find out why'],'g');
+a+=arr([[420,330],[420,128]],true)+lab(428,300,'book another','ts','start')+lab(428,315,'demo','ts','start');
+a+=ck(165,72,1)+ck(490,72,2)+ck(580,52,3)+ck(185,330,4)+ck(905,52,5)+ck(1180,330,6);
+document.getElementById('asis').innerHTML=a;
+
+/* PROPOSED PROCESS */
+let b='';
+b+=box(20,67,150,66,'A lead comes in',['demo request, trial,','event or outreach']);
+b+=arr([[170,100],[193,100]]);
+b+=dia(255,100,'5 basics','known?');
+b+=arr([[317,100],[345,100]])+lab(331,90,'Yes');
+b+=box(345,67,150,66,'Short call first',['their problem today,','who decides']);
+b+=arr([[495,100],[518,100]]);
+b+=dia(580,100,'Is Metryk','the right fit?');
+b+=arr([[642,100],[670,100]])+lab(656,90,'Yes');
+b+=box(670,67,150,66,'Metryk-only demo',['20-minute script,','decision-maker there'],'v');
+b+=arr([[820,100],[843,100]]);
+b+=dia(905,100,'Next step','in 2 days?');
+b+=arr([[967,100],[995,100]])+lab(981,90,'Yes');
+b+=box(995,67,170,66,'Priced proposal',['within 7 days, then the','product readiness check'],'v');
+b+=arr([[255,144],[255,205]])+lab(262,180,'No','lbn','start');
+b+=box(150,205,210,72,'Keep in touch',['discovery call, free trial','and emails until we know'],'c');
+b+=arr([[150,241],[95,241],[95,133]],true)+lab(88,200,'once we know','ts','end');
+b+=arr([[580,144],[580,205]])+lab(587,180,'No','lbn','start');
+b+=box(480,205,200,72,'Right product, or stop',['send to Dictera or ADA,','or stop and note why'],'c');
+b+=arr([[905,144],[905,205]])+lab(912,180,'No','lbn','start');
+b+=box(760,205,190,72,'Follow up, then decide',['Day 15 decision follow-up;','Day 21: keep or stop?'],'c');
+b+=`<polyline class="ln" points="1080,133 1080,170 975,170 975,444"/>`;
+b+=arr([[975,228],[995,228]])+box(995,200,250,56,'A · Higher education',['one group, one term'],'v');
+b+=arr([[975,300],[995,300]])+box(995,272,250,56,'B · Certification',['length and price to decide'],'v');
+b+=arr([[975,372],[995,372]])+box(995,344,250,56,'C · Enterprise',['one team, 14–30 days'],'v');
+b+=arr([[975,444],[995,444]])+box(995,416,250,56,'Not ready yet',['keep in touch'],'g');
+b+=box(760,300,190,56,'Reference price',['any journey, if approved'],'g dsh');
+b+=`<polyline class="ln d" points="950,328 975,328"/>`;
+b+=`<polyline class="ln" points="1245,228 1262,228"/><polyline class="ln" points="1245,300 1262,300"/><polyline class="ln" points="1245,372 1262,372"/>`;
+b+=arr([[1262,228],[1262,530],[1247,530]]);
+b+=box(995,500,250,60,'Pilot runs',['7 checks passed first,','scorecard at the end'],'v');
+b+=lab(1120,588,'Nothing signed → no start','lbn');
+b+=arr([[995,530],[944,530]]);
+b+=dia(880,530,'Goals','met?');
+b+=arr([[818,530],[782,530]])+lab(800,520,'Yes');
+b+=box(570,502,210,56,'They buy',['at the price agreed earlier'],'v');
+b+=arr([[570,530],[532,530]]);
+b+=box(330,502,200,56,'Share their story',['with written permission']);
+b+=arr([[880,574],[880,610]])+lab(887,598,'No','lbn','start');
+b+=box(770,610,220,60,'Smaller purchase, or stop',['and ask them why','within 15 days'],'c');
+document.getElementById('tobe').innerHTML=b;
+
+/* ACCOUNTS
+ [name,row,owner,journey,view,priority,qualification,fit,readiness,who decides,where it stands,next step,by,real] */
+const NK='Not known';
+const V={imm:'Immediate opportunity',fit:'Product-fit check',ref:'Reference candidate',nur:'Nurture and future',hold:'On hold or close'};
+const VC={imm:'#1b7f4b',fit:'#8a5200',ref:'#15103a',nur:'#9a95b8',hold:'#6b6784'};
+const PR={H:['High','p-h'],M:['Medium','p-m'],L:['Low','p-l'],'-':['Not rated','p-x']};
+const QU={NQ:['! Needs qualification','s-pend'],Q:['✓ Qualified','s-ok'],X:['Not qualified','s-info'],P:['Partner track','s-info']};
+const FI={V:['! Needs validation','s-pend'],G:['✕ Product gap','s-risk'],N:['Not suitable','s-info'],'-':['—','s-info']};
+const RD={R:['✓ Ready for proposal','s-ok'],DM:['! Needs decision-maker','s-pend'],PS:['! Needs product or security check','s-pend'],D:['! Needs discovery','s-pend'],H:['On hold','s-info'],C:['Closed or lost','s-info']};
+const JN={A:'A · Higher ed',B:'B · Certification',C:'C · Enterprise',P:'Partner',X:'—'};
+const A=[
+["Dr. Oetker","new","Not recorded","C","imm","H","NQ","V","R",NK,"Hot lead: chose Metryk Plus from three packages; no price discussed; decision runs into January","Approve and send a Metryk Plus price; find who decides; confirm language needs (Germany: Europe hold applies)","Before Jan",1],
+["Calbright College",41,"John Holdcroft","A","imm","H","NQ","V","R",NK,"Pilot papers shared, signature pending; about 5 weeks from first demo","Sign pilot papers with goals, the score check and story rights","Dec wk 2",1],
+["PVBI Edu",53,"Abhinav Yadav","A","imm","H","NQ","V","R",NK,"Demo 12 Nov; asked for a price; test login promised, not given","Give the login; send a priced one-term pilot on one emergency-medical course","11 Dec",1],
+["IQ-EQ",11,"Snehnath","C","imm","H","NQ","V","R","Role not confirmed","Demo done; price owed since May (tracker says sent); budget about $9,000","Send the offer within about $9,000 once the entry price is approved","This week",1],
+["The Colour Works",7,"Snehnath","C","imm","M","NQ","V","R","Director (likely training or operations)","Demo done; login shared and used a lot; proposal never sent","Send the entry offer for one programme","This week",1],
+["Golden Gate University",29,"John Holdcroft","A","imm","M","NQ","V","DM","The Provost (not met yet)","Demo 13 Aug; price not settled; Hurix client","Meet the Provost and Director; offer a one-term pilot on one graduate course","Jan",1],
+["AMLI",14,"Abhinav Yadav","C","imm","H","NQ","V","DM",NK,"Demo done; October decision date passed; uses Yoodli","Ask what they decided; pilot only if they pay the entry package","15 Dec",1],
+["Indorama",26,"Vikramaditya","C","imm","M","NQ","V","DM",NK,"Demo 22 Jul; $15,500 proposal open; price-sensitive","Agree one follow-up date (tracker shows two); then a smaller first group","Confirm date",1],
+["LUISS",47,"Snehnath","A","fit","H","NQ","G","PS",NK,"Demo 15 Oct; trial login and price shared; wants Italian","Get pricing feedback; English pilot only after the Europe decision","9 Dec",1],
+["ESMT",42,"Snehnath","A","fit","H","NQ","V","PS",NK,"Two demos; wants tests based on submitted assignments","Product confirms assignment-based tests; pilot only if it works and Europe opens","18 Dec",1],
+["Lindt & Sprüngli",44,"Snehnath","C","fit","H","NQ","G","PS",NK,"Demo done; tender (RFP) promised; German, French and Italian not live","Ask the tender timing and panel; pilot only after the Europe decision","15 Dec",1],
+["Control Risks",8,"Snehnath","C","fit","M","NQ","V","PS",NK,"Never had a demo; price discussed; large firm security review expected","Send the security pack, then a Metryk-only demo","After security pack",1],
+["IATA",50,"Snehnath","B","ref","H","NQ","V","D",NK,"Demo 10 Nov; price shared; course not chosen; catalogue size not checked","Workshop with Tanja to pick one course; reference terms","18 Dec",1],
+["WGU",10,"Sri","A","ref","M","NQ","G","PS",NK,"Demo done; second demo on hold; our security findings are open","Fix the security findings, then book the second demo","After fixes",1],
+["Asahi Beer",40,"Snehnath","C","nur","H","NQ","V","H",NK,"Demo and price sent; priorities changed","Re-engage on the January new-rep intake; pilot only if they pay the entry package","6 Jan",1],
+["NN Group",45,"Snehnath","B","nur","H","NQ","G","DM",NK,"Reorganising; HR head leaving; no senior backer; Dutch not live","Meet the new skills lead (via Michiel)","14 Jan",1],
+["Prometric",12,"Not assigned","B","nur","L","NQ","V","D",NK,"Trial login shared; no demo","Assign an owner; discovery call on scenario-based assessment","This week",0],
+["GB Railfreight",21,"Snehnath","C","nur","M","NQ","V","D",NK,"Demo moved to a later date","Get back in touch when our contact returns","",1],
+["Persistent Systems",22,"Neha Kunte","C","nur","M","NQ","V","D",NK,"Demo done; price outline shared; price-sensitive","Ask what they compare us with (Cymorg); retry once the company price is set","",1],
+["United Way Dallas",23,"Neha Kunte","C","nur","M","NQ","V","D",NK,"Demo done; hard to get meetings; charity","Emails and the free website trial","",1],
+["Northbridge",25,"John Holdcroft","A","nur","M","NQ","V","D",NK,"Demo done; calls keep moving","Offer a short role-play demo if they come back","",1],
+["Stevens",48,"John Holdcroft","A","nur","M","NQ","V","D",NK,"Demo 16 Oct; they'll get back to us","Send a pilot story when we have one","",1],
+["Strategic Gears",46,"Vikramaditya","C","nur","M","NQ","V","D",NK,"Saw a different Hurix example; no Metryk demo","Metryk demo only if they ask","",1],
+["Consumer Cellular",16,"Snehnath","C","nur","L","NQ","V","D",NK,"Met at a conference; looked at PitchVantage, didn't engage","Ask what PitchVantage was missing and who decides","",0],
+["Jackson Dawson",27,"Abhinav Yadav","C","nur","L","NQ","V","D",NK,"Hurix client; Metryk never discussed","Ask about Metryk at the next client meeting","",0],
+["Grand Canyon University",30,"John Holdcroft","A","nur","L","NQ","V","D",NK,"Hurix client; leadership meetings under way","Ask for an introduction to whoever runs assessment","",0],
+["Stevens Technical Institute",31,"John Holdcroft","A","nur","L","NQ","V","D",NK,"Hurix client; looking for a meeting slot","Book a 30-minute call","",0],
+["Cenovus",33,"Abhinav Yadav","C","nur","L","NQ","V","D",NK,"Hurix client; Metryk never discussed","Ask about Metryk at the next client meeting","",0],
+["UOP",35,"John Holdcroft","A","nur","L","NQ","V","D",NK,"Hurix client; no reply since August","Ask about Metryk once they reply","",0],
+["University of Minnesota",36,"John Holdcroft","A","nur","L","NQ","V","D",NK,"Hurix client; Hurix presentation planned","Ask for an introduction to whoever runs assessment","",0],
+["Arizona State University",37,"John Holdcroft","A","nur","L","NQ","V","D",NK,"Hurix client; general demo 28 Aug; business school was the original first-choice target","Ask for an introduction to assessment at the business school","",0],
+["Liberty University",38,"John Holdcroft","A","nur","L","NQ","V","D",NK,"Hurix client; seeking a leadership meeting","Ask for an introduction to whoever runs assessment","",0],
+["D2L",13,"John Holdcroft","P","nur","L","P","-","D",NK,"No demo; makes a learning platform","Hand to a partner owner","",0],
+["Elsevier UK",43,"Lema Fernandez","P","nur","L","P","-","D",NK,"Meeting 1 Oct; recordings shared; publisher","Partner owner plans the next meeting with Simon","",0],
+["College of Wooster",5,"Sushant Ohri","A","nur","L","NQ","V","D",NK,"No reply; link shared","Emails only","",0],
+["OpenClassrooms",6,"Kanchan","A","nur","L","NQ","V","D",NK,"No reply; contact unavailable","Try the head of education later","",0],
+["Breckenridge Grand Vacations",15,"Snehnath","C","nur","L","NQ","V","D",NK,"Met at a conference; no need noted","Emails until two basics are known","",0],
+["AT&T",17,"Snehnath","C","nur","L","NQ","V","D",NK,"Met at a conference; very large firm","Emails until the security pack is ready","",0],
+["G&H Towing",18,"Snehnath","C","nur","L","NQ","V","D",NK,"Met at a conference; possible crew-conversation use","Follow up if they reply","",0],
+["ADS Inc.",20,"Snehnath","C","nur","L","NQ","V","D",NK,"Met at a conference; no need noted","Emails","",0],
+["myPlace Health",19,"Snehnath","C","nur","L","X","V","D",NK,"Met at a conference; about 91 staff; too small","Free website trial only","",0],
+["Instructure",51,"Kanchan","P","hold","L","P","-","H",NK,"Gone cold; demo 10 Nov; partnership was being explored","Get back in touch after January","After Jan",0],
+["PLTW",52,"Sushant Ohri","A","hold","M","NQ","V","H",NK,"Gone cold; schools (K-12) on hold","Get back in touch after January","After Jan",1],
+["HBIE",4,"John Holdcroft","A","hold","M","NQ","V","H",NK,"On hold: exploring its own tool; had a $15,000 budget","Debrief call; check back next quarter","Debrief in 15 days",1],
+["Athens State University",2,"John Holdcroft","A","hold","L","NQ","V","H",NK,"Link shared; on hold","Free trial and emails","",0],
+["CMU",34,"John Holdcroft","A","hold","L","NQ","V","H",NK,"Hurix client; parked for other issues","Wait until account issues settle","",0],
+["Alvernia University",9,"John Holdcroft","A","hold","-","X","-","C",NK,"Lost with no demo; bundled into an MBA offer ($10,000)","Debrief call; log the reason","Debrief in 15 days",1],
+["CSU East Bay",3,"John Holdcroft","A","hold","-","X","-","C",NK,"Not a fit; never replied","Close","",0],
+["University of Dallas",24,"Neha Kunte","A","hold","-","X","N","C",NK,"Needs course content, not skill testing","Hand over to Dictera","",0],
+["Richmond ELT",49,"Sushant Ohri","A","hold","-","X","N","C",NK,"Lost: wanted quiz questions written","Hand over to Dictera","",0],
+["OUP Avallain",32,"Snehnath","P","hold","-","X","N","C",NK,"No use for Metryk; publishing work only","Close for Metryk","",0],
+["Aurora University",39,"Snehnath","A","hold","-","X","N","C",NK,"Uses its own tool; interested in ADA","Hand over to ADA","",0],
+["Phittech",28,"Abhinav Yadav","C","hold","-","X","-","C",NK,"Hurix client; 6–10 staff","Close for Metryk; free trial only","",0]
+];
+const pill=(m,k)=>`<span class="s ${m[k][1]}">${esc(m[k][0])}</span>`;
+const vc={};A.forEach(r=>vc[r[4]]=(vc[r[4]]||0)+1);
+const nReal=A.filter(r=>r[13]).length;
+document.getElementById('bar').innerHTML=Object.keys(V).map(k=>`<span style="flex:${vc[k]};background:${VC[k]}">${vc[k]}</span>`).join('');
+document.getElementById('legend').innerHTML=Object.keys(V).map(k=>`<span><i class="sw" style="background:${VC[k]}"></i>${V[k]} ${vc[k]}</span>`).join('');
+let f='all',q='';
+const chips=document.getElementById('chips');
+chips.innerHTML=[['all','All '+A.length],['real','Real opportunities ('+nReal+')'],...Object.keys(V).map(k=>[k,V[k]+' ('+vc[k]+')']),['jA','Journey A'],['jB','Journey B'],['jC','Journey C']].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k==='all'}">${esc(l)}</button>`).join('');
+function match(r){if(f==='all')return true;if(f==='real')return !!r[13];if(f[0]==='j')return r[3]===f[1];return r[4]===f}
+function render(){const rows=A.filter(r=>match(r)&&(!q||r.join(' ').toLowerCase().includes(q)));
+ document.getElementById('rows').innerHTML=rows.map(r=>`<tr><td><b>${esc(r[0])}</b>${r[13]?'<span class="real">Real opportunity</span>':''}<small>Owner: ${esc(r[2])}</small></td><td class="nw">${esc(JN[r[3]])}</td><td>${pill(PR,r[5])}</td><td>${pill(QU,r[6])}</td><td>${pill(FI,r[7])}</td><td>${pill(RD,r[8])}</td><td class="${r[9]===NK?'nk':''}">${esc(r[9])}</td><td>${esc(r[10])}</td><td>${esc(r[11])}</td><td class="nw">${esc(r[12])}</td></tr>`).join('')||'<tr><td colspan="10">No accounts match.</td></tr>';
+ document.getElementById('count').textContent=rows.length+' of '+A.length+' shown';}
+chips.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;f=bt.dataset.f;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===bt));render()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+render();
+
+
+const P14=[
+["Calbright College","A","Pilot papers shared; signature pending","Price approver unknown; story rights and score check not yet in the papers","Sign the pilot papers with goals, score check and story rights · Dec wk 2","University pilot discount level"],
+["Dr. Oetker","C","Hot lead; chose Metryk Plus; no price discussed","No approved Metryk Plus price; Europe hold; German not live; owner not recorded","Send an approved price; find who decides; confirm language · before Jan","Metryk Plus price; Europe go or hold"],
+["IQ-EQ","C","Price owed since May (tracker says sent); budget about $9,000","No approved company entry price; contact's role unknown","Confirm status; send an offer within about $9,000 · this week","Entry package price"],
+["PVBI Edu","A","Asked for a price; login promised, not given","Login not delivered; decision-maker unknown","Give the login; send a priced one-term pilot · 11 Dec","University pilot discount level"],
+["IATA","B","Price shared; course not chosen","No course chosen; no price basis for certification; fit unvalidated","Workshop with Tanja to pick one course · 18 Dec","Reference terms; certification pricing"],
+["WGU","A","Second demo on hold","Our security findings are open","Fix the findings, then book the second demo · after fixes","Prioritise the security fixes; reference terms"],
+["LUISS","A","Price and trial login shared; wants Italian","Italian not live; Europe hold","Get pricing feedback · 9 Dec; English pilot only after the Europe decision","Europe go or hold"],
+["ESMT","A","Two demos; wants assignment-based tests","Capability unconfirmed; Europe hold","Product confirms the capability; scope it · 18 Dec","Europe go or hold"],
+["AMLI","C","October decision passed; uses Yoodli","Outcome unknown; outside our regulated focus","Ask what they decided · 15 Dec","Pilot time for non-regulated firms"],
+["Lindt & Sprüngli","C","Tender (RFP) promised","Languages; Europe hold; tender timing","Ask the tender timing and panel · 15 Dec","Europe go or hold; pilot time"],
+["Asahi Beer","C","Proposal sent; priorities changed","Timing: waiting for the January intake","Re-engage · 6 Jan","Pilot time for non-regulated firms"],
+["Indorama","C","$15,500 proposal open","Price-sensitive; two different follow-up dates","Confirm one date with Vikramaditya; offer a smaller first group","Company price list (smaller option)"],
+["The Colour Works","C","Proposal never sent; Director named","No approved entry price","Send the entry offer · this week","Entry package price"],
+["Prometric","B","Trial login shared; no demo","No owner assigned","Assign an owner; discovery call · this week","Owner; certification pricing"]];
+
+/* PILOT PLANS */
+const lanes=['The customer','Our team','Emails / Playbook IDs','Warning signs we watch','What we measure','Score check','Go or stop?'];
+const J=[
+{k:'A',name:'A · Higher education (one term)',
+ head:[['Price','Price list: $10 per active student per term, at least $2,500, one group, with a pilot discount (level to set)'],['How long','One term, with a check at day 14'],['Who says yes','Provost, Dean or head of a school, named before day 1'],['Accounts','Calbright, PVBI, Golden Gate. LUISS and ESMT after the Europe decision. WGU as a reference candidate after the security fixes'],['Converts when','Goals met and the score check agreed → more groups at list price'],['To validate first','Teacher sign-off, grades back to the LMS, test-building time']],
+ stages:[['Before day 1','5 days before'],['Start','Days 0–1'],['Set up','Days 2–6'],['Day-14 check','Days 7–14'],['Rest of the term','Week 3 to the end'],['Results and decide','End of term']],
+ cells:[
+ ["Signs goals, score check, price and story rights; names admin, teachers and decision-maker","Logs in; 30-minute start meeting to confirm 2–3 goals","Teachers upload their own material, make a first test, invite students","Students take tests; teachers review AI scores; day-14 check meeting","Use continues; teachers review a sample each week","Decision-maker joins the results meeting; buys, buys less, or stops"],
+ ["Pilot manager sets up; engineer checks IT; account owner confirms goals and price","Pilot manager sends a welcome and runs the start meeting","Pilot manager helps build the first test; product checks teacher confidence","Pilot manager shares first numbers and the first score check","Update every 2 weeks; engineer on call","Pilot manager writes the results; product checks numbers; account owner brings the offer"],
+ [["—"],["[E1] setup [O1] welcome"],["[O2] [O3] [O4] onboarding · [L1–L3] where LMS integration applies"],["[S1–S6] pilot stage, across the day-14 check and the rest of the term",2],["[S7] summary [S8] rollout proposal, then [P1] [P2] [P3] [PR1] [E3]"]],
+ ["Learning system in scope? Product confirms the connection first","No start meeting by day 2; nobody logs in after 2 days","A test unfinished for a day; no students start after 2 days","Completion below target; teachers change most AI scores","Use drops for 2 weeks; admin goes quiet","—"],
+ ["Baseline: teacher hours on oral or skill checks today","The 2–3 agreed goals","Time to build a test (target to agree: 10–20 minutes)","Completion (target to agree: 70–75%); first score agreement","Teacher time saved; fairness and confidence","Each goal against its target; agreement against the agreed threshold"],
+ ["Agree sample, who marks, and the statistic","Explain the review step: teachers can change any score","Teachers mark a sample by hand","Count score changes; first agreement figure","Keep counting; review disagreements","Report agreement, override rate and the method"],
+ ["Everything signed and decision-maker named? No → don't start","Start meeting by day 2? No → call them","First test by day 5? No → pilot manager helps build it","On track at day 14? No → focus on one goal","Use dropping for 2 weeks → call the sponsor","Goals met? Yes → they buy. No → smaller purchase or stop, and ask why"]],
+ risk:"Watch: term dates (start early in the term); teachers' trust in AI scores; Calbright's public buying rules; LUISS needs Italian. A term-long pilot ties up a pilot manager for months."},
+{k:'B',name:'B · Certification and regulatory (to decide)',
+ head:[['Price','◆ No price basis yet. A reference price may apply (IATA)'],['How long','◆ To decide (agreed per programme is one option)'],['Who says yes','Head of training, certification or skills; compliance approves (to confirm)'],['Accounts','IATA (reference candidate), Prometric, NN Group (after the Europe decision)'],['Converts when','Goals met → contract for more exams or courses'],['To validate first','Audit trail, record keeping, scoring consistency, Dutch (NN Group): none confirmed']],
+ stages:[['Before day 1','5 days before'],['Start','Days 0–1'],['Set up','Days 2–6'],['First check','Day 14'],['Run','To the agreed end'],['Results and decide','End']],
+ cells:[
+ ["Signs goals, score check, price or reference terms, and audit needs; names the exam lead and decision-maker","Picks one exam, course or adviser group","Examiners check scenarios against their standard; candidates invited","Candidates take scenarios; examiners double-mark a sample","Use continues to the agreed end","Decision-maker joins the results meeting; buys, buys less, or stops"],
+ ["Account owner confirms the price basis; engineer sends the security pack; product confirms audit needs","Pilot manager runs kick-off with a sample scenario on their standard","Pilot manager helps build; product notes gaps against the standard","Pilot manager shares first numbers and the score check","Product prepares consistency and audit evidence","Results with consistency, agreement and audit evidence"],
+ [["—"],["[E1] setup [O1] welcome"],["[O2] [O3] [O4] onboarding · [S1–S6] pilot stage",3],["[S7] summary [S8] rollout proposal, then [P1] [P2] [P3] [PR1] [E3]"]],
+ ["Audit or record needs we can't meet → product owner","No kick-off by day 2; no logins","Examiners changing most AI scores (scenarios miss the standard)","Low completion; sponsor goes quiet","Use drops","—"],
+ ["Their standard (e.g. IATA's training standard); today's time per candidate","The exam or group chosen","How well scenarios match the standard","Completion; first score agreement","Consistency across candidates","Each goal against its target; agreement against the agreed threshold"],
+ ["Agree sample, who marks, and the statistic","Explain the review step: examiners can change any score","Two examiners mark a sample where feasible","Count changes; first agreement figure","Review disagreements for fairness","Report agreement, override rate and examiner-to-examiner agreement"],
+ ["Price basis decided and terms signed? No → don't start","Exam or group chosen? No → stop, don't build","Examiners approve scenarios? No → one round of changes","On track at the first check? No → talk to the sponsor","—","Goals met? Yes → contract. No → stop and ask why"]],
+ risk:"Watch: no price or pilot length exists for this journey yet; audit and record-keeping needs are not confirmed as supported; NN Group needs Dutch and has no senior backer; IATA has not chosen a course."},
+{k:'C',name:'C · Enterprise (14–30 days)',
+ head:[['Price','◆ Entry package of about $9,000 or less proposed, not approved. Metryk Plus price not set'],['How long','14–30 days, agreed before day 1; one team, e.g. 80–100 reps'],['Who says yes','Head of sales or commercial director, with L&D'],['Accounts','IQ-EQ first; Dr. Oetker after the Europe decision; AMLI, Lindt, Asahi only if they pay the entry package'],['Converts when','Practice completion, score improvement and manager agreement → yearly licence for more teams'],['To validate first','Manager review step, security pack, German for Dr. Oetker and Lindt']],
+ stages:[['Before day 1','5 days before'],['Start','Days 0–1'],['Set up','Days 2–6'],['Practise','Days 7–14'],['Extra time','Days 15–30, if agreed'],['Results and decide','End']],
+ cells:[
+ ["Signs the entry package, goals and score check; names sponsor, L&D lead and managers; shares today's numbers","Start meeting: 2–3 goals in business terms","Managers share real objections; reps invited","Reps practise and are scored; managers review scores","Practice continues for the agreed time","Sponsor joins the results meeting; buys, buys less, or stops"],
+ ["Account owner records today's numbers; engineer sends the security pack","Pilot manager runs the start meeting","Pilot manager builds scenarios with managers","Weekly numbers to managers","Notes how we compare with tools they already use","Results plus a one-page summary of time or money saved"],
+ [["—"],["[E1] setup [O1] welcome"],["[O2]–[O4] [S1–S6] · company email versions not yet written {Decision required}",3],["[S7] [S8] company report version {Decision required}, then [P1] [P2] [P3] [PR1] [E3]"]],
+ ["Will their IT team need to approve us?","No start meeting by day 2; reps not logging in","Scenarios not ready; reps not starting","Low completion; managers change most AI scores","Sponsor goes quiet","—"],
+ ["Today's numbers: time for new reps to get up to speed, coaching hours","Goals in business terms","Scenarios built from real objections","Practice completion; score trend","Score improvement over time","Each goal against today's numbers; agreement against the agreed threshold"],
+ ["Agree sample, who marks, and the statistic","Explain the review step: managers can change any score","Managers score a sample by hand","Count score changes","Keep counting","Report agreement, override rate and the method"],
+ ["Signed and today's numbers recorded? No → don't start","Start meeting by day 2? No → call them","Reps practising by day 5? No → call the sponsor","Scores improving at day 14? No → adjust scenarios","—","Goals met? Yes → yearly licence. No → smaller purchase or stop, and ask why"]],
+ risk:"Watch: no approved company price (IQ-EQ and Dr. Oetker wait); company emails and report not written; languages in Europe; Lindt, Asahi and AMLI get no pilot manager until a university pilot is running (version 2 rule, needs approval)."}];
+const ids=t=>esc(t).replace(/\[([A-Z0-9–]+)\]/g,'<span class="pid">$1</span>').replace(/\{([^}]+)\}/g,'<span class="dec">$1</span>');
+const tabs=document.getElementById('tabs'),panel=document.getElementById('jpanel');
+tabs.innerHTML=J.map((j,i)=>`<button type="button" role="tab" id="tab-${j.k}" data-i="${i}" aria-selected="${i===0}">${esc(j.name)}</button>`).join('');
+function showJ(i){const j=J[i];
+ panel.setAttribute('aria-labelledby','tab-'+j.k);
+ panel.innerHTML=`<div class="jhead">${j.head.map(h=>`<div><b>${esc(h[0])}</b>${esc(h[1])}</div>`).join('')}</div>
+ <div class="scroll"><table class="bp"><thead><tr><th></th>${j.stages.map(s=>`<th>${esc(s[0])}<small>${esc(s[1])}</small></th>`).join('')}</tr></thead>
+ <tbody>${lanes.map((l,li)=>`<tr class="${li===6?'gate':li===2?'msg':li===5?'sc':''}"><td>${esc(l)}</td>${li===2?j.cells[2].map(c=>`<td colspan="${c[1]||1}">${ids(c[0])}</td>`).join(''):j.cells[li].map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <p class="risk">${esc(j.risk)}</p>`;
+ tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x.dataset.i==i));}
+tabs.addEventListener('click',e=>{const bt=e.target.closest('button');if(bt)showJ(+bt.dataset.i)});
+tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...tabs.querySelectorAll('button')];let i=bs.indexOf(document.activeElement);if(i<0)return;i=(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;bs[i].focus();showJ(i)});
+showJ(0);
+
+
+/* SCORECARD: [measure, definition and calculation, source, frequency, baseline, target, target source, owner] */
+const TS={email:'Pilot email plan',strat:'GTM strategy',deck:'Revised deck',prop:'Proposed',cust:'Agree with customer'};
+const SC=[
+{k:'A',n:'A · Business outcome',rows:[
+["Problem the pilot should solve","A hypothesis written with the customer at kick-off, e.g. less teacher time on oral checks (A), consistent assessment (B), faster rep readiness (C)","Kick-off notes","Once, then at results","Customer's current numbers at day 0","Set with the customer","cust","Account owner"],
+["Time saved per assessment","Hours per assessment today minus hours with Metryk","Customer records; time survey","Day 14 and end","Customer's current hours","Set with the customer","cust","Pilot manager"]]},
+{k:'B',n:'B · Adoption',rows:[
+["Invited users","Learners, candidates or reps invited","Platform","Weekly","0","—","",'Pilot manager'],
+["Activated users","Invited users who logged in at least once ÷ invited","Platform","Weekly","—","Set with the customer","cust","Pilot manager"],
+["Active users","Users with at least one session in the period","Platform","Weekly","—","Set with the customer","cust","Pilot manager"],
+["Completion rate","Users who finished at least one assessment ÷ invited","Platform","Weekly","—","70% or more (email plan) vs 75% or more (GTM strategy)","conf","Pilot manager"]]},
+{k:'C',n:'C · Efficiency',rows:[
+["Time to build a test","From upload to published test","Platform timestamps (to confirm)","Each test","Customer's current build time","20 minutes or less (email plan) vs aim for 10 (GTM strategy)","conf","Product"],
+["Time to evaluate","Reviewer time per session, with and without Metryk","Time survey","Day 14 and end","Current marking time","Set with the customer","cust","Pilot manager"],
+["Admin effort","Admin hours to run the pilot","Admin survey","End","—","Report only","prop","Pilot manager"]]},
+{k:'D',n:'D · Quality and trust',rows:[
+["AI-human score agreement","Agreement statistic on the agreed sample (statistic to choose)","Sample double-marked by customer reviewers","Day 14 and end","Human-to-human agreement, where measured","0.70 is a starting proposal; final threshold agreed in writing","strat","Product"],
+["Override rate","AI scores changed by a reviewer ÷ AI scores reviewed","Platform log of score changes (to confirm it exists)","Weekly","—","Report only; no target yet","prop","Product"],
+["Human-to-human agreement","Agreement between two human reviewers on the same sample","Second reviewer, where feasible","End","—","Report only","prop","Product"],
+["Sample and method","Sample size, selection, reviewers and disagreement rule","Kick-off agreement","Once","—","Written down before day 1","prop","Pilot manager"],
+["Error and fairness review","Review of disagreements by scenario and learner group; learner fairness rating","Disagreement log; learner survey","End","—","Fairness 3.5/5 or more","email","Product"],
+["Scenario quality, confidence, reliability","Teacher rating of scenarios; teacher or manager confidence; sessions with no technical problem","Pulse surveys; platform","Day 6 and day 12 pulses; weekly","—","3.5/5 · 4/5 · above 90%","email","Pilot manager"]]},
+{k:'E',n:'E · Commercial outcome',rows:[
+["Pilot completed","Pilot reached its results meeting","Tracker","Each pilot","—","Every pilot","prop","Account owner"],
+["Results reviewed with the decision-maker","The decision-maker attended the results meeting","Tracker","Each pilot","—","Every pilot","prop","Account owner"],
+["Purchase decision","Buy, smaller purchase, or stop","Tracker","Each pilot","—","Decision within 30 days of results","prop","Account owner"],
+["Converted to paid contract","Signed purchases ÷ finished pilots","Tracker","After each pilot","0 so far","2 of the first 3","prop","Account owner"],
+["Reason for not converting","Debrief within 15 days, reason logged","Tracker","Each loss","Not recorded today","Every loss","prop","Account owner"]]},
+{k:'F',n:'Sales funnel',rows:[
+["Decision-maker known before the demo","Demos with a named decision-maker ÷ demos","Tracker","Weekly","3 of 52 confirmed today","Every demo","prop","Sales lead"],
+["Priced proposal within 7 days","Qualified demos with a proposal in 7 days ÷ qualified demos","Tracker","Weekly","7 of 22 demos ever priced","Every qualified demo, where pricing is approved","prop","Sales lead"],
+["Quiet deals with no next date","Open deals with no future date","Tracker","Weekly","17 of 19","None","prop","Sales lead"],
+["Demo to paid pilot","Paid pilots signed within 60 days ÷ demos","Tracker","Monthly","0","25%","email","Sales lead"],
+["Demo to signed pilot, in days","Days from first demo to signed pilot","Tracker","Monthly","Calbright: about 5 weeks to pilot papers","6 weeks or less","prop","Sales lead"],
+["Paid pilots by early March","Count","Tracker","Monthly","0","2–3 (stretch 5)","deck","Leadership"]]}];
+
+/* READINESS: [area,item,status,accounts,owner] ok / pend / gap */
+const RS={ok:['✓ Available and validated','s-ok'],pend:['! Requires confirmation','s-pend'],gap:['✕ Not available / gap','s-risk']};
+const RR=[
+["1. Core features","Live spoken scenarios with scoring","ok","All (shown in 22 demos)","Product owner"],
+["1. Core features","Teacher or manager sign-off step","pend","All pilots","Product owner"],
+["1. Core features","Separate scoring layers","pend","All pilots","Product owner"],
+["1. Core features","Test building in about 10 minutes","pend","All pilots","Product owner"],
+["2. Workflow fit","Tests based on submitted assignments","pend","ESMT","Product owner"],
+["2. Workflow fit","Audit trail and record keeping for certification","pend","IATA, Prometric, NN Group","Product owner"],
+["3. Integration","LTI 1.3 and SCORM (reported available)","pend","Universities","Technical owner"],
+["3. Integration","Grades sent back to the learning system","pend","Universities","Technical owner"],
+["4. Security and privacy","Security pack (existing material plus a security test)","gap","All, esp. Control Risks, AT&T, WGU","CTO"],
+["4. Security and privacy","WGU security findings","gap","WGU","CTO"],
+["5. Data and compliance","GDPR","pend","6 European accounts","Legal"],
+["5. Data and compliance","Facial and emotion analysis under the EU AI Act","pend","6 European accounts","Legal, leadership"],
+["6. Language","English, Hindi, Spanish (reported live)","pend","All","Product owner"],
+["6. Language","German, French, Italian, Dutch","gap","LUISS, Lindt, NN Group; Dr. Oetker (if needed)","Product owner"],
+["7. Support capacity","Named pilot managers","gap","Every pilot","Leadership"],
+["7. Support capacity","Engineer on call during pilots","pend","Every pilot","Technical owner"],
+["8. Measurement","Completion and session data in the platform","pend","Every pilot","Product owner"],
+["8. Measurement","Log of reviewer score changes (override rate)","pend","Every pilot","Product owner"],
+["8. Measurement","Pilot outcome dashboard (not yet defined)","gap","Every pilot","Product, UX"]];
+
+/* 30-DAY PLAN: [action, owner, output, due, status] */
+const ST={dec:['◆ Needs decision','s-dec'],open:['! Not started','s-pend'],sched:['Scheduled','s-info'],risk:['✕ Overdue','s-risk']};
+const PL=[
+["Make the 11 decisions above, starting with prices, Europe and pilot managers","Leadership","Decisions with an owner and a date","This week","dec"],
+["Move the 14 priority accounts forward; record the decision-maker and next date for every real opportunity","Account owners","Updated tracker; see the Accounts tab","Weekly","open"],
+["Product readiness answers (sign-off, scoring layers, grades back, build time, score-change log, languages)","Product / technical owner","Completed readiness check","To be set","open"],
+["Security pack","CTO","Pack plus security test","To be set","open"],
+["Update the pilot email plan: Day 7 price, term-long version, never free, company versions","Marketing","Updated email plan","To be set","open"],
+["Debrief HBIE and Alvernia","John Holdcroft (account owner)","Reasons in the tracker","Within 15 days","open"]];
+document.getElementById('plrows').innerHTML=PL.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="nw">${esc(r[3])}</td><td>${pill(ST,r[4])}</td></tr>`).join('');
+const ACT=["Share this page with the team","Cut the 48-slide deck to 5–6 core slides, fix its pilot length, and share storytelling guidelines","Competitor research","Validate the University and Enterprise value propositions","Define the pilot outcome dashboard","Chart of new leads by month, and the US and Europe traffic plan","Put the call recording into NotebookLM; set up 15–20 minute check-ins"];
+document.getElementById('acts').innerHTML=ACT.map(a=>`<li><span class="st open">Still to do</span>${esc(a)}</li>`).join('');
+
+
+/* PRIORITY TABLE */
+document.getElementById('prows').innerHTML=P14.map(r=>`<tr><td><b>${esc(r[0])}</b> <span class="sg sg${r[1]}">${r[1]}</span><small class="sub">${esc(r[2])}</small></td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td><span class="s s-dec">◆</span> ${esc(r[5])}</td></tr>`).join('');
+
+/* QUADRANT */
+const QD=[
+['push','Push now','High priority · ready for a price',r=>r[5]==='H'&&r[8]==='R'],
+['unblock','Unblock','High priority · not ready yet',r=>r[5]==='H'&&r[8]!=='R'],
+['quick','Quick wins','Lower priority · ready for a price',r=>r[5]!=='H'&&r[8]==='R'],
+['later','Later','Lower priority · not ready',r=>r[5]!=='H'&&r[8]!=='R']];
+const QA=A.filter(r=>(r[13]||r[0]==='Prometric')&&r[8]!=='C');
+const blockOf=r=>({DM:'who decides',PS:'product or security',D:'discovery',H:'on hold'})[r[8]]||'';
+document.getElementById('quad').innerHTML=`<div class="qy">Priority ↑</div>`+QD.map(([k,t,s,fn])=>{const L=QA.filter(fn);
+ return `<div class="qc q-${k}"><div class="qh"><b>${t}</b><span>${s}</span><em>${L.length}</em></div><div class="qn">${L.map(r=>`<span class="qa" title="${esc(r[11])}"><i class="sg sg${r[3]}">${r[3]}</i>${esc(r[0].replace(' College','').replace(' University',' Univ.'))}${r[8]!=='R'?`<small>${esc(blockOf(r))}</small>`:''}</span>`).join('')}</div></div>`}).join('')+`<div class="qx">Readiness →</div>`;
+
+/* SCORECARD CARDS */
+const HL={A:'Hypothesis agreed with the customer',B:'Completion 70–75% (to agree)',C:'Test built in 10–20 min (to agree)',D:'Agreement threshold agreed in writing (0.70 proposed)',E:'2 of the first 3 pilots buy (proposed)',F:'2–3 paid pilots by early March'};
+const stabs=document.getElementById('stabs');
+stabs.innerHTML=SC.map((s,i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===0}"><b>${esc(s.n)}</b><span>${esc(HL[s.k])}</span><small>${s.rows.length} measures</small></button>`).join('');
+const tgt=(t,s)=>esc(t)+(s==='conf'?' <span class="s s-pend">! To agree</span>':s==='prop'?' <span class="s s-prop">Proposed</span>':'');
+function showS(i){document.getElementById('srows').innerHTML=SC[i].rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${tgt(r[5],r[6])}</td><td>${esc(r[7])}</td></tr>`).join('');
+ stabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x.dataset.i==i));}
+stabs.addEventListener('click',e=>{const bt=e.target.closest('button');if(bt)showS(+bt.dataset.i)});
+showS(0);
+
+/* READINESS TILES */
+const areas=[...new Set(RR.map(r=>r[0]))];
+const worst=L=>L.some(r=>r[2]==='gap')?'gap':L.some(r=>r[2]==='pend')?'pend':'ok';
+const tl8=document.getElementById('tl8'),tl8d=document.getElementById('tl8d');
+tl8.innerHTML=areas.map((a,i)=>{const L=RR.filter(r=>r[0]===a),w=worst(L),n=k=>L.filter(r=>r[2]===k).length;
+ return `<button type="button" class="tile t-${w}" data-i="${i}" aria-expanded="false"><span class="tn">${esc(a.replace(/^\d+\.\s*/,''))}</span><span class="tc">${n('ok')?`<i class="s s-ok">✓ ${n('ok')}</i>`:''}${n('pend')?`<i class="s s-pend">! ${n('pend')}</i>`:''}${n('gap')?`<i class="s s-risk">✕ ${n('gap')}</i>`:''}</span></button>`}).join('');
+function showT(i){const a=areas[i];tl8.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-expanded',t.dataset.i==i));
+ tl8d.innerHTML=`<h4>${esc(a.replace(/^\d+\.\s*/,''))}</h4><ul>${RR.filter(r=>r[0]===a).map(r=>`<li>${pill(RS,r[2])} <b>${esc(r[1])}</b> · ${esc(r[3])} · <span class="muted">confirm with ${esc(r[4])}</span></li>`).join('')}</ul>`+`<p class="src">Missing item? The account owner logs it; the product owner answers (available, workaround, not available); leadership decides to build, work around, delay or decline; the customer hears only what was confirmed.</p>`;}
+tl8.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)showT(+t.dataset.i)});
+showT(areas.findIndex(a=>a.includes('Security')));
+
+/* DECISIONS */
+const DC=[
+["Company price list: entry package, yearly team price, Metryk Plus","Hottest company leads cool; IQ-EQ owed a price since May",["IQ-EQ","Dr. Oetker","Colour Works","Indorama","Persistent"]],
+["Europe: go or hold, after a legal check","Legal and language risk on 6 accounts",["LUISS","ESMT","Lindt","NN Group","Control Risks","Dr. Oetker"]],
+["Name pilot managers; set how many pilots at once","Nobody can run a pilot after Calbright",["Every pilot"]],
+["Owners: partners, Prometric, Dr. Oetker; rebalance workload","Accounts without owners don't move",["Prometric","Dr. Oetker","D2L","Instructure","Elsevier"]],
+["University pilot discount and who approves it","Reps quote different prices",["Calbright","PVBI","Golden Gate"]],
+["Certification journey: pilot length and price","No offer exists for this journey",["IATA","Prometric","NN Group"]],
+["Pilot time for companies outside regulated fields","Current rule: not before a university pilot is running",["AMLI","Lindt","Asahi"]],
+["Reference pilot discount, approval, cap of 2","Stops reference pilots drifting to free",["IATA","WGU"]],
+["One pilot-length policy for all materials","Deck, email plan and this page disagree",["Every proposal"]],
+["Confirm 'never free'; update the email plan","Email plan still mentions a free pilot",["Reference pilots"]],
+["Official target: 2–3 paid pilots by early March","The team needs one agreed number",["Planning"]]];
+const dcard=(d,i)=>`<div class="dc"><span class="dn">${i+1}</span><div><b>${esc(d[0])}</b><small>${esc(d[1])}</small><div class="bl">Blocks: ${d[2].map(x=>`<i>${esc(x)}</i>`).join('')}</div></div></div>`;
+document.getElementById('dec11').innerHTML=DC.map(dcard).join('');
+document.getElementById('topdec').innerHTML=DC.slice(0,3).map((d,i)=>`<div class="dc sm"><span class="dn">${i+1}</span><div><b>${esc(d[0])}</b></div></div>`).join('');
+
+/* ACT THIS WEEK */
+const AW=[["IQ-EQ","Send the overdue offer","This week","C"],["The Colour Works","Send the entry offer","This week","C"],["LUISS","Pricing feedback call","9 Dec","A"],["PVBI Edu","Login and priced pilot","11 Dec","A"],["Calbright","Sign pilot papers","Dec wk 2","A"],["Dr. Oetker","Approved Metryk Plus price","Before Jan","C"]];
+document.getElementById('actw').innerHTML=AW.map(r=>`<li><span class="sg sg${r[3]}">${r[3]}</span><div><b>${esc(r[0])}</b><small>${esc(r[1])}</small></div><span class="dt">${esc(r[2])}</span></li>`).join('');
+
+/* JOURNEY LETTER TOOLTIPS */
+const JT={A:'A = Higher education',B:'B = Certification and regulatory',C:'C = Enterprise'};
+new MutationObserver(()=>{document.querySelectorAll('.sg:not([title])').forEach(e=>{const k=e.textContent.trim();if(JT[k])e.title=JT[k]})}).observe(document.body,{childList:true,subtree:true});
+document.querySelectorAll('.sg').forEach(e=>{const k=e.textContent.trim();if(JT[k])e.title=JT[k]});
+/* TAB ROUTER */
+const TB=['stand','sell','accounts','pilots','act'];
+const tlinks=[...document.querySelectorAll('.tabsx a')];
+function go(id,push){if(!TB.includes(id))id='stand';
+ TB.forEach(t=>{document.getElementById(t).hidden=t!==id});
+ tlinks.forEach(l=>{const on=l.dataset.t===id;l.classList.toggle('active',on);l.setAttribute('aria-selected',on);if(on){const bar=l.parentElement;bar.scrollTo({left:l.offsetLeft-bar.clientWidth/2+l.offsetWidth/2,behavior:'smooth'})}});
+ if(push){window.scrollTo({top:0})}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(TB.includes(id)){e.preventDefault();try{history.replaceState(null,'','#'+id)}catch(_){location.hash=id}go(id,true)}});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1),true));
+go(location.hash.slice(1),false);
+}
+</script>
+</body>
+</html>
